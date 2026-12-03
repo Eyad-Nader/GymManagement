@@ -35,6 +35,7 @@ namespace GymManagement.BLL.Services.Classes
         {
             var AllSessions =  await _unitOfWork.SessionRepository.GetAllSessionsWithTrainerAndCatrgoryAsync(ct);
             if (AllSessions == null || !AllSessions.Any()) return Result<IEnumerable<SessionViewModels>>.NotFound("No sessions found");
+            
 
             var MappedSessions = AllSessions.Select(s => new SessionViewModels()
             {
@@ -101,6 +102,7 @@ namespace GymManagement.BLL.Services.Classes
             if (AlreadyBooked) return Result.Fail("Member Already Booked In This Session");
             
             var Booking = _mapper.Map<Booking>(model);
+            Booking.SessionId = SessionId;
 
             _unitOfWork.GetRepository<Booking>().Add(Booking);
             var result = await _unitOfWork.SaveChangesAsync(ct) > 0;
